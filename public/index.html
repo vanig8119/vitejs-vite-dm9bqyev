@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MIRAE — Women Wellness</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&auto=format&fit=crop&w=80&h=80" alt="MIRAE logo" class="logo" />
+        <h1 id="brand-title">MIRAE</h1>
+      </div>
+
+      <div class="top-right">
+        <div class="lang-toggle">
+          <select id="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+        <nav class="top-nav" id="top-nav">
+          <a class="nav-btn active" data-section="tracker">Period Tracker</a>
+          <a class="nav-btn" data-section="wellness">Body Wellness</a>
+          <a class="nav-btn" data-section="community">Community Reviews</a>
+          <a class="nav-btn" data-section="info">Information Palette</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h2 id="hero-title">Breaking stereotypes. Growing together.</h2>
+        <p id="hero-sub">Dedicated to rural and urban women — health, community reviews, and trusted information.</p>
+      </div>
+      <div class="hero-image">
+        <!-- Unsplash rural women image -->
+        <img src="https://images.unsplash.com/photo-1520975698510-6d1d4b64b1d6?q=80&auto=format&fit=crop&w=600&h=400" alt="Rural women" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-grid">
+    <!-- Period Tracker -->
+    <section id="tracker" class="card section visible">
+      <div class="section-header">
+        <div>
+          <h3 id="tracker-title">📅 Period Tracker</h3>
+          <p id="tracker-sub">Log period start dates — get average cycle, next expected period and local storage persistence.</p>
+        </div>
+      </div>
+
+      <div class="tracker-area">
+        <label id="label-start">Start a new period:</label>
+        <input id="period-date" type="date" />
+        <button id="add-period">Add</button>
+
+        <div class="stats">
+          <p><strong id="label-recorded">Recorded cycles:</strong> <span id="count">0</span></p>
+          <p><strong id="label-avg">Average cycle length:</strong> <span id="avg">—</span> days</p>
+          <p><strong id="label-next">Next expected period:</strong> <span id="next">—</span></p>
+        </div>
+
+        <div class="history">
+          <h4 id="history-title">History</h4>
+          <ul id="period-list"></ul>
+          <button id="clear-periods" class="danger">Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body Wellness -->
+    <section id="wellness" class="card section">
+      <div class="section-header">
+        <h3 id="wellness-title">🩺 Body Wellness</h3>
+        <p id="wellness-sub">Log symptoms. Our prototype "AI" scans keywords and offers evidence-based advice and links.</p>
+      </div>
+
+      <div class="wellness-area">
+        <label id="symptom-label">Log symptoms (comma separated):</label>
+        <div class="input-voice-wrap">
+          <input id="symptom-input" type="text" placeholder="e.g. cramps, fatigue, bloating" />
+          <button id="symptom-voice" class="voice-btn" title="Start voice input">🎤</button>
+        </div>
+        <div class="controls-row">
+          <button id="analyze">Analyze Symptoms</button>
+          <button id="speak-result" class="mute">🔈</button>
+        </div>
+
+        <div id="analysis-result" class="analysis"></div>
+
+        <hr/>
+        <h4 id="symptomlog-title">Symptom Log</h4>
+        <ul id="symptom-list"></ul>
+        <button id="clear-symptoms" class="danger">Clear logs</button>
+      </div>
+    </section>
+
+    <!-- Community Reviews -->
+    <section id="community" class="card section">
+      <div class="section-header">
+        <h3 id="community-title">💬 Community Reviews</h3>
+        <p id="community-sub">Submit product reviews for pads, tampons, cups and more. Search and filter reviews.</p>
+      </div>
+
+      <div class="review-area">
+        <div class="submit-review">
+          <input id="product-name" placeholder="Product name (e.g. Brand X pads)" />
+          <div class="voice-and-select">
+            <select id="product-category">
+              <option value="pads">Pads</option>
+              <option value="tampons">Tampons</option>
+              <option value="cups">Menstrual Cups</option>
+              <option value="others">Others</option>
+            </select>
+            <button id="product-voice" class="voice-btn" title="Voice input for product name">🎤</button>
+          </div>
+          <textarea id="product-review" rows="3" placeholder="Why did you like/dislike it? (optional)"></textarea>
+          <button id="submit-review">Submit Review</button>
+        </div>
+
+        <div class="search-reviews">
+          <input id="review-search" placeholder="Search reviews or filter by product" />
+          <button id="clear-search">Clear</button>
+        </div>
+
+        <ul id="reviews-list"></ul>
+
+        <div class="image-strip">
+          <!-- product images (Unsplash) -->
+          <img src="https://images.unsplash.com/photo-1526401281623-78b5f98bb4a3?q=80&auto=format&fit=crop&w=300&h=180" alt="product1" />
+          <img src="https://images.unsplash.com/photo-1580281657521-2b91d3d0c2d2?q=80&auto=format&fit=crop&w=300&h=180" alt="product2" />
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&auto=format&fit=crop&w=300&h=180" alt="product3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Information Palette + Rural Impact -->
+    <section id="info" class="card section">
+      <div class="section-header">
+        <h3 id="info-title">📚 Information Palette</h3>
+        <p id="info-sub">Trusted summaries on common women's health topics. Tap a card to expand.</p>
+      </div>
+
+      <div class="info-grid" id="info-grid"></div>
+
+      <hr/>
+
+      <!-- Rural Impact Panel -->
+      <div class="rural-impact">
+        <div class="rural-left">
+          <img src="https://images.unsplash.com/photo-1542736667-069246bdbc6d?q=80&auto=format&fit=crop&w=640&h=420" alt="Rural women group" />
+        </div>
+        <div class="rural-right">
+          <h4>Rural Women — Stereotypes & Challenges</h4>
+          <p id="rural-text">
+            Rural women face stereotypes, limited healthcare access and menstrual stigma. Recent reporting highlights maternal-health crises and ongoing period poverty in many villages. (Sources linked below.)
+          </p>
+          <ul class="rural-cases" id="rural-cases">
+            <!-- injected by JS -->
+          </ul>
+
+          <h5>How MIRAE wants to help</h5>
+          <ul>
+            <li>Build awareness: clear, local-language info (audio + Hindi)</li>
+            <li>Product reviews to reduce misinformation and recommend affordable, safe products</li>
+            <li>Local training & partnerships with NGOs to improve maternal care and reduce stigma</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-note">Built with ❤️ by MIRAE prototype — Images: Unsplash. For real medical advice consult a healthcare professional.</p>
+      <p id="footer-res">Resources & recent reporting: links inside Rural Impact panel.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
